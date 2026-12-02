@@ -664,6 +664,9 @@
         win.scrollTop = 0;
         setTimeout(() => win.focus(), 50);
       }
+       if (typeof ym !== 'undefined') {
+          ym(114833137, 'reachGoal', 'open_brief');
+        }
 
       function closeModal(restoreFocus = true){
         modal.classList.remove('is-open');
@@ -834,6 +837,9 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(data)
           });
+           if (typeof ym !== 'undefined') {
+            ym(114833137, 'reachGoal', 'form_submit_brief');
+          }
 
           closeModal(false);
           thanks.open(data.name);
@@ -855,4 +861,8 @@
   } else {
     addEventListener('DOMContentLoaded', () => setTimeout(start, 1));
   }
+   document.querySelectorAll('a[href*="t.me"]').forEach(link => {
+      link.addEventListener('click', () => {
+        if (typeof ym !== 'undefined') {
+          ym(114833137, 'reachGoal', 'telegram_click');
 })();
