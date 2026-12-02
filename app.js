@@ -861,8 +861,14 @@
   } else {
     addEventListener('DOMContentLoaded', () => setTimeout(start, 1));
   }
-   document.querySelectorAll('a[href*="t.me"]').forEach(link => {
-      link.addEventListener('click', () => {
-        if (typeof ym !== 'undefined') {
-          ym(114833137, 'reachGoal', 'telegram_click');
-})();
+
+  // Отслеживание кликов по всем ссылкам Telegram на сайте
+  document.querySelectorAll('a[href*="t.me"]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (typeof ym !== 'undefined') {
+        ym(114833137, 'reachGoal', 'telegram_click');
+      } // Закрываем if
+    }); // Закрываем addEventListener
+  }); // Закрываем forEach
+
+})(); // Закрываем главную функцию (IIFE)
